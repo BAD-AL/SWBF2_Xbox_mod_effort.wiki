@@ -8,5 +8,5 @@ You'll need to first have the BF2 modtools and fix a few things in them (refer t
 To create your mod folder, you can either read the documentation or watch: https://youtu.be/pmYsK9TDzdE .
 
 ### XBOX & PS2 Setup 
-
+[Console Setup](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Console-setup)
 
