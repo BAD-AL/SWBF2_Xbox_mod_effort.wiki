@@ -6,7 +6,14 @@ C:\BF2_ModTools\data_ABC\\_BUILD> **munge.bat /PLATFORM XBOX**
 
  _refer to the bottom of_ "data_ABC\\_BUILD\munge.bat" for building specific .lvl files like common and shell
 
-You'll get a few errors complaining about some missing programs.
+Errors you'll see at this point:
+* Errors complaining about some missing programs ('XBOX_texturemunge', 'XBOX_modelmunge').
+* And an error about a missing 'shell.req' (Because it was not intended that PC modders would rebuild the main shell )
+* A bunch of 'soundflmunge.exe' errors  (Because the source sounds weren't shipped with the modtools)
+* An error about '...\hero' doesn't exist
+* An error about your world not existing (because of the above errors)
+* xbcp errors (because we don't have the xbox copy program that Pandemic did, we'll have to ftp our stuff)
+
 ### Fix the console build issue 
 Use this batch file to get those programs in place (copy to run at your data_<MOD>\_BUILD directory):
 
@@ -18,8 +25,10 @@ For PC mods that go into the addon folder, it wasn't necessary to munge shell.lv
 So, we need to modify shell.lvl to get new levels to show up in the selection list (missionlist.lua). 
 The mod tools do not (by default) set you up to munge the shell.lvl file. But the shell files are included in the mod tools.
 
-Copy the 'BF2_ModTools\data\Shell' folder to 'data_ABC\\'.
+Copy the 'BF2_ModTools\assets\Shell' folder to 'data_ABC\\'.
 
 Now when you munge, the typical "missing shell.req" error will be gone from the munge log.
 
-More to come...
+The Shell.lvl file will now munge and work, but there will be an issue with shell movie playback.
+Follow the info here to fix the movies (if you care to fix the shell movie playback):
+https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/tree/master/XBOX_Shell
