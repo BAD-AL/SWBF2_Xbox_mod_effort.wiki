@@ -15,7 +15,7 @@ Errors you'll see at this point:
 * xbcp errors (because we don't have the xbox copy program that Pandemic did, we'll have to ftp our stuff)
 
 ### Fix the console build issue 
-Use this batch file to get those programs in place (copy to run at your data_ABC\_BUILD directory):
+Use this batch file to get those programs in place (copy to run at your data_ABC\\_BUILD directory):
 
 https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/blob/master/xbox_ps2_setup.bat
 
