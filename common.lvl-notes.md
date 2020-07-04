@@ -12,7 +12,7 @@ common.lvl on PSP textures appear higher quality than the PS2 textures (unmunge1
 ## Building PC common.lvl 
 Some of the lua scripts have changed from those released with the modtools (to work on Steam?):
 * ifs_awardstats.script  (located at assets\scripts\PC\, no changes)
-* ifs_careerstats.script (located at assets\scripts\PC\, no changes)
+* ifs_careerstats.script (located at assets\scripts\PC\, quite different)
 * ifs_mpgs_friends.script (Game Spy friends; easy decompile)
 * ifs_mp_lobby.script   (1 line change [gOnlineServiceStr ~= "Galaxy"] )
 * ifs_opt_general.script (located at assets\scripts\PC\, no changes)
