@@ -1,6 +1,6 @@
 ### Memory notes
 |_world_.lvl|xbox msh size (MB)|xbox tga size (MB)| c_con lua note |  g_con lua note | campaign lua note|
-|---------|--------|--------|---------------------|------------------|-------------|
+|-----------|-----------|-----------|------------------------|------------------|----------------|
 | cor1.lvl| 3.58|43.7|SetPS2ModelMemory(4056000)|SetPS2ModelMemory(4030000)| StealArtistHeap(400*1024) SetPS2ModelMemory(3800000) |
 | dag1.lvl| 0.94|11.3| StealArtistHeap(256*1024) SetPS2ModelMemory(2497152+ 65536 * 0) |     StealArtistHeap(2048 * 1024) SetPS2ModelMemory(2400000)||
 | dea1.lvl| 3.87|35.6| StealArtistHeap(650*1024) SetPS2ModelMemory(4200000) |SetPS2ModelMemory(4000000)|SetPS2ModelMemory(4000000)|
