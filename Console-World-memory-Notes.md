@@ -20,3 +20,6 @@
 | uta1.lvl| 4.28|34.1| StealArtistHeap(1228 * 1024) SetPS2ModelMemory(4380000) | SetPS2ModelMemory(4880000)|  StealArtistHeap(300*1024)   SetPS2ModelMemory(4700000)|
 | yav1.lvl| 0.89|15.4| StealArtistHeap(1000*1024)  SetPS2ModelMemory(2600000) | StealArtistHeap(1200*1024) SetPS2ModelMemory(2600000) | StealArtistHeap(1664 * 1024) SetPS2ModelMemory(2428224) |
 
+### Note
+These 'sizes' are the total sizes of the .tga  and .msh files after an 'unmunge' operation
+
