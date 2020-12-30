@@ -8,3 +8,4 @@
   * [**Console Development Tips**](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Tips-on-getting-your-map-to-load)
 * **Notes**
   * [common.lvl notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/common.lvl-notes)
+  * [PSP notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/PSP-Notes)
