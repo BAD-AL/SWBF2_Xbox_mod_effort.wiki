@@ -23,3 +23,9 @@
 ### Note
 These 'sizes' are the total sizes of the .tga  and .msh files after an 'unmunge' operation
 
+### most stolen = 2048*1024
+
+myg1 (has 3.10MB msh, 23.0MB tga) c_con, g_con
+
+kam1 (has 1.86MB msh, 10.9MB tga) c_con 
+
