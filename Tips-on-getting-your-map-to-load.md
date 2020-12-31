@@ -12,3 +12,6 @@ For help:
 1. Join the discord conversation on SWBFII console modding (find the link on gametoast).
 
 For reference I've placed some interesting files regarding the XMAS in Jinglin Towm port [here](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/tree/master/MapPorts/ChristmasInJingleTown)
+
+### XBOX Notes
+* Lua function 'dofile' exists in the lua environment but is not implemented, so calling it will do nothing.
