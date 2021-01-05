@@ -11,3 +11,4 @@
   * [PSP notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/PSP-Notes)
   * [Console world memory notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Console-World-memory-Notes)
   * [Sides memory notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Sides-Memory-notes)
+  * [Console memory adjustments](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Memory-Adjustments-(console))
