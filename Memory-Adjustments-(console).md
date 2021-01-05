@@ -4,8 +4,9 @@
 * [See Console World memory notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Console-World-memory-Notes) for guidance on using 'StealArtistHeap. 
 
 ### Console 'SetMemoryPoolSize' calls
+* Psych0fred left some [notes here](http://secretsociety.com/forum/downloads/BF2Docs/Lua_Notes.txt) about removing space for un-needed memory pools altogether.
 
-AnthonyBF2 discovered that removing some of the 'SetMemoryPoolSize()' calls allows more content to load on console. 
+* AnthonyBF2 discovered that removing some of the 'SetMemoryPoolSize()' calls allows more content to load on console. 
 
 Using the following technique allowed 2-player splitscreen to load on a larger map (Realm Of Chaos):
 1. Remove all calls to 'SetMemoryPoolSize()'
