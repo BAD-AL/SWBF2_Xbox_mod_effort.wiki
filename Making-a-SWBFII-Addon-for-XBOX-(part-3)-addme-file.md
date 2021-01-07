@@ -11,3 +11,16 @@ For our strings to show up in the menus we used a Lua language feature that allo
 https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/blob/master/MapPorts/ChristmasInJingleTown/Lua/addme.lua
 
 Your addme should look similar. 
+
+### New revelations about 'addme'
+It turns out that in order to execute a script in the SWBFII Lua space we must do the following lines:
+```LUA
+ReadDataFile("file_containing_the_script")
+ScriptCB_DoFile("script_from_that_file")  
+```
+So that means the game does something like this to execute the addme.script:
+```LUA
+ReadDataFile("mod\\path\\addme.script")
+ScriptCB_DoFile("addme")
+```
+With the call to 'ReadDataFile()' the game engine reads all the parts of the target file into the Lua env, which defines (or re-defines) the script known as 'addme'. It happens to be that the 'addme' script is the only thing defined in the 'addme.script' file. But it doesn't have to be. You can create an 'addme.lvl' file which has inside of it many things (new textures, replacement shell textures, new scripts, replacement scripts ...) and then re-name it to 'addme.script' in order to get the game to load in more assets. 
