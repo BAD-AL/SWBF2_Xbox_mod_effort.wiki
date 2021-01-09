@@ -12,7 +12,7 @@ https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/blob/master/MapPorts/ChristmasIn
 
 Your addme should look similar. 
 
-### New revelations about 'addme'
+## New revelations about 'addme'
 It turns out that in order to execute a script in the SWBFII Lua space we must do the following lines:
 ```LUA
 ReadDataFile("file_containing_the_script")
@@ -24,3 +24,33 @@ ReadDataFile("mod\\path\\addme.script")
 ScriptCB_DoFile("addme")
 ```
 With the call to 'ReadDataFile()' the game engine reads all the parts of the target file into the Lua env, which defines (or re-defines) the script known as 'addme'. It happens to be that the 'addme' script is the only thing defined in the 'addme.script' file. But it doesn't have to be. You can create an 'addme.lvl' file which has inside of it many things (new textures, replacement shell textures, new scripts, replacement scripts ...) and then re-name it to 'addme.script' in order to get the game to load in more assets. 
+
+## Adding an Era
+```LUA 
+-- Adding a game mode is easy (on console), we just add an entry to 'gMapEras'
+-- (this is a simple example, probably a better idea to check if the era exists before adding it)
+count = table.getn(gMapEras)
+gMapEras[count+1] =  {
+	key = "era_k1", 
+	showstr = "common.era.k1", 
+	subst = "k1", -- should match what comes after the underscore of the 'key'
+	Team1Name = "common.sides.rep.name", -- Team 1 name 
+	Team2Name = "common.sides.cis.name", -- Team 2 name 
+	icon1 = "cis_icon", 
+	icon2 = "rep_icon",
+}
+```
+
+## Adding a New Game Mode
+```LUA 
+-- Adding a game mode is easy (on console), we just add an entry to 'gMapModes'
+-- (this is a simple example, probably a better idea to check if the mode exists before adding it)
+count = table.getn(gMapModes)
+gMapModes[count+1] = {
+	key = "mode_sni", 
+	showstr = "modename.name.sni", 
+	descstr = "modename.description.sni", 
+	subst = "sni", 
+	icon = "mode_icon_sniper",
+}
+```
