@@ -3,6 +3,9 @@
 * 'StealArtistHeap()' is a function that appears to reduce the amount of memory allotted to rendering textures and give more memory for 'models'. It is used in many of the stock maps. 
 * [See Console World memory notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Console-World-memory-Notes) for guidance on using 'StealArtistHeap. 
 
+### Sound 
+If you are having trouble getting a map to load (1,2,3,4 player) consider trimming down what sounds get loaded. 
+
 ### Console 'SetMemoryPoolSize' calls
 * Psych0fred left some [notes here](http://secretsociety.com/forum/downloads/BF2Docs/Lua_Notes.txt) about removing space for un-needed memory pools altogether.
 
