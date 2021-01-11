@@ -29,8 +29,7 @@ With the call to 'ReadDataFile()' the game engine reads all the parts of the tar
 ```LUA 
 -- Adding a game mode is easy (on console), we just add an entry to 'gMapEras'
 -- (this is a simple example, probably a better idea to check if the era exists before adding it)
-count = table.getn(gMapEras)
-gMapEras[count+1] =  {
+table.insert(gMapEras, {
 	key = "era_k1", 
 	showstr = "common.era.k1", 
 	subst = "k1", -- should match what comes after the underscore of the 'key'
@@ -38,19 +37,18 @@ gMapEras[count+1] =  {
 	Team2Name = "common.sides.cis.name", -- Team 2 name 
 	icon1 = "cis_icon", 
 	icon2 = "rep_icon",
-}
+})
 ```
 
 ## Adding a New Game Mode
 ```LUA 
 -- Adding a game mode is easy (on console), we just add an entry to 'gMapModes'
 -- (this is a simple example, probably a better idea to check if the mode exists before adding it)
-count = table.getn(gMapModes)
-gMapModes[count+1] = {
+table.insert(gMapModes, {
 	key = "mode_sni", 
 	showstr = "modename.name.sni", 
 	descstr = "modename.description.sni", 
 	subst = "sni", 
 	icon = "mode_icon_sniper",
-}
+})
 ```
