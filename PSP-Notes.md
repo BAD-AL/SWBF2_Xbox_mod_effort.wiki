@@ -2,6 +2,8 @@
 * Munging Sides (from Anthony)
   * Necessary to use option -maxbones 8 
 * Adding eras on PSP, need to use lower case; upper case letters crash on loading
+* It appears that the game uses the altrac3plus sound format (Sony/MiniDisc audio format). 
+  * soundflmunge does not appear to support this format.
 
 The Game ships with the following world lvls (several are not used). This among other evidence (no music in levels, unnecessary code in mission scripts) suggests that the PSP game technically 'operated' but was never really finished, but rather released due to schedule pressure. 
 <details><summary>psp shipped worlds</summary>
