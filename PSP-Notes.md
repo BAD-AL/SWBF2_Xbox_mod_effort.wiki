@@ -1,8 +1,7 @@
 * PSP runs .lvl files 'munged' for PS2
 * Munging Sides (from Anthony)
   * Necessary to use option -maxbones 8 
-* Cannot add eras on PSP
-  * PSP freezes when attempting to load something like 'end1K2_con', so stick to 'g' and 'c' eras.
+* Adding eras on PSP, need to use lower case; upper case letters crash on loading
 
 The Game ships with the following world lvls (several are not used). This among other evidence (no music in levels, unnecessary code in mission scripts) suggests that the PSP game technically 'operated' but was never really finished, but rather released due to schedule pressure. 
 <details><summary>psp shipped worlds</summary>
