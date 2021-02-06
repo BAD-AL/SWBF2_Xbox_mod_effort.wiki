@@ -19,16 +19,22 @@ Use this batch file to get those programs in place (copy to run at your data_ABC
 
 https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/blob/master/xbox_ps2_setup.bat
 
-### Setup to 'munge' shell.lvl (edit -- With the newly discovered 'DLC' deployment method for XBOX, it shouldn't be necessary to modify shell.lvl )
-For PC mods that go into the addon folder, it wasn't necessary to munge shell.lvl because the system is setup to add mods that are present there. XBOX works like that too and some content was delivered that way from Pandemic. But it's signed content and anything you put in the Xbox's addon folder that isn't signed properly will get blown away.
+## Deployment Package choice 
+1. [DLC Package](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Making-a-SWBFII-Addon-for-XBOX-(part-4)-Installer)
+   * Advantages
+     * Code is basically the same as for a PC Addon (Except for alternative localization in the addme.script file)
+     * In-game localization works just as it does on PC.
+   * Disadvantages
+     * XBOX is limited to ~61 DLC missions; 23 are already taken up with Pandemic DLC
+1. [Drop & Click Addon](https://github.com/BAD-AL/SWBFII_Alt_Addon_System)
+   * Advantages
+     * No known mission limit
+     * Works on all console platforms 
+   * Disadvantages
+     * In-game Localization not (currently) changeable 
+1. Roll your own mod/shell 
+   * Advantages
+      * Total Control
+   * Disadvantages
+      * Lots of work, effort, learning required 
 
-So, we need to modify shell.lvl to get new levels to show up in the selection list (missionlist.lua). 
-The mod tools do not (by default) set you up to munge the shell.lvl file. But the shell files are included in the mod tools.
-
-Copy the 'BF2_ModTools\assets\Shell' folder to 'data_ABC\\'.
-
-Now when you munge, the typical "missing shell.req" error will be gone from the munge log.
-
-The Shell.lvl file will now munge and work, but there will be an issue with shell movie playback.
-Follow the info here to fix the movies (if you care to fix the shell movie playback):
-https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/tree/master/XBOX_Shell
