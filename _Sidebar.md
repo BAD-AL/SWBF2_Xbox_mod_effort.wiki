@@ -15,3 +15,4 @@
   * [Console memory adjustments](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Memory-Adjustments-(console))
   * [Important Links](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Important-Links)
   * [Productivity Tips](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Productivity-Tips)
+  * [Useful Debugging Functions](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Useful-debugging-functions)
