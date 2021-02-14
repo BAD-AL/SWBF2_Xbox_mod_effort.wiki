@@ -9,5 +9,4 @@
 * https://www.moddb.com/mods/star-wars-battlefront-2-xbox-mod-map-dlc-installers
 
 ### SWBFII Console Mod Discord:
-* https://discord.gg/XZKZwrNJvG
-
+* https://discord.gg/mmm5MySwCK
