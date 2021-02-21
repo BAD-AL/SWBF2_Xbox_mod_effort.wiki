@@ -11,6 +11,7 @@
   * [common.lvl notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/common.lvl-notes)
   * [PSP notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/PSP-Notes)
   * [Console world memory notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Console-World-memory-Notes)
+  * [Shipped world sizes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Shipped-World-.lvl-sizes)
   * [Sides memory notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Sides-Memory-notes)
   * [Console memory adjustments](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Memory-Adjustments-(console))
   * [Important Links](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Important-Links)
