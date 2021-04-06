@@ -31,7 +31,7 @@ https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/blob/master/xbox_ps2_setup.bat
      * No known mission limit
      * Works on all console platforms 
    * Disadvantages
-     * In-game Localization not (currently) changeable 
+     * Will modify core.lvl and mission.lvl
 1. Roll your own mod/shell 
    * Advantages
       * Total Control
