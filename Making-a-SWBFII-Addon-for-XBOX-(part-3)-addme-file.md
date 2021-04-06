@@ -23,11 +23,11 @@ So that means the game does something like this to execute the addme.script:
 ReadDataFile("mod\\path\\addme.script")
 ScriptCB_DoFile("addme")
 ```
-With the call to 'ReadDataFile()' the game engine reads all the parts of the target file into the Lua env, which defines (or re-defines) the script known as 'addme'. It happens to be that the 'addme' script is the only thing defined in the 'addme.script' file. But it doesn't have to be. You can create an 'addme.lvl' file which has inside of it many things (new textures, replacement shell textures, new scripts, replacement scripts ...) and then re-name it to 'addme.script' in order to get the game to load in more assets. 
+With the call to 'ReadDataFile()' the game engine reads all the parts of the target file into the Lua env, which defines (or re-defines) the script known as 'addme'. It happens to be that the 'addme' script is the only thing defined in the 'addme.script' file. But it doesn't have to be. You can create an 'addme.lvl' file which has inside of it many things (new textures, replacement shell textures, new scripts ...) and then re-name it to 'addme.script' in order to get the game to load in more assets. 
 
 ## Adding an Era
 ```LUA 
--- Adding a game mode is easy (on console), we just add an entry to 'gMapEras'
+-- Adding a new era is easy (on console), we just add an entry to 'gMapEras'
 -- (this is a simple example, probably a better idea to check if the era exists before adding it)
 table.insert(gMapEras, {
 	key = "era_k1", 
