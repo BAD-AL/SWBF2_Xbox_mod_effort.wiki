@@ -43,4 +43,4 @@ Execute("ScriptPostLoad")
 ### ReadDataFile
 The 'ReadDataFile' function reads in a file's contents into the game space it can add new items into the environment as well as replace items in the environment. 
 
-An example of something that gets replaced a lot is the 'addme' Lua script. A device may have 'n' mods with 'n' addme scripts. When the game reads in an "addme.script" file the newly read in 'addme' script replaces the last one.
+An example of something that gets replaced a lot is the 'addme' Lua script. A device may have 'n' mods with 'n' addme scripts. When the game reads in an "addme.script" file the newly read in 'addme' script replaces the last one. It is however the only script that we seem to be able to replace. When I’ve tried replacing other scripts it didn’t work, I had to name them uniquely in order to load them.
