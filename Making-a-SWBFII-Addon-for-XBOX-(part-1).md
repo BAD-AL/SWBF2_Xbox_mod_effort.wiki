@@ -1,4 +1,4 @@
-# Making a Star wars Battlefront II XBOX Addon 
+# Making a Star wars Battlefront II XBOX DLC Addon 
 Making a Star Wars Battlefront II DLC package is easier than you think. You will however need to somehow get a hold of and install the _OG XBOX SDK_. So that we can use the XLAST tool (which is referred to in the README in the mod tools).
 
 If you do not know how to make a SWBF2 mod for the PC, try the following first:
