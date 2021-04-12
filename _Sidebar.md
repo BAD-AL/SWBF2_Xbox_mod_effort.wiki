@@ -18,3 +18,4 @@
   * [Important Links](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Important-Links)
   * [Productivity Tips](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Productivity-Tips)
   * [Useful Debugging Functions](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Useful-debugging-functions)
+  * [BF1 Notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/BF1-notes)
