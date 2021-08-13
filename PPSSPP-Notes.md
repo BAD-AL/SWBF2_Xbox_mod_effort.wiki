@@ -4,3 +4,5 @@ Lua String concatenation uses 'memcpy' (which is probably too popular to be used
 The 'ReadDataFile(arg)' function seems to use the 'strcat' function to do:
 srtcat( "disc0:/PSP_GAME/USRDIR/",  "data/_lvl_psp/"+ arg)
 So we can perhaps use 'ReadDataFile()' as a starting point to track down other functions.
+
+[PSP MIPS CPU instruction set](https://courses.cs.duke.edu/fall13/compsci250/MIPS32_QRC.pdf)
