@@ -28,12 +28,10 @@ StartGameLuaEnv()                          -- this refers to the operation of st
 mission_file   = GetMissionLVL()           -- this refers to the operation of finding the correct 'mission.lvl' file to load
 mission_script = GetMissionScriptName()    -- this refers to the operation of finding out which script belongs to the mission
 core_file      = GetMissionCoreLVL()       -- this refers to the operation of finding which 'core.lvl' file to load (for strings)
-ingame_file    = GetInGameLVL()            -- this refers to the operation of finding which 'ingame.lvl' file to load
 ReadDataFile(core_file)
 ReadDataFile("common.lvl")
 ReadDataFile(mission_file)
 ScriptCB_DoFile(mission_script)
-ReadDataFile(ingame_file)
 ScriptCB_DoFile("game_interface")
 Execute("ScriptPreInit")
 Execute("ScriptInit")
