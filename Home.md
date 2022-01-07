@@ -6,5 +6,5 @@ Go here to grab them:
 https://www.moddb.com/mods/star-wars-battlefront-2-xbox-mod-map-dlc-installers
 
 
-Also checkout the [Gametoast Documentation Wiki](https://github.com/Gametoast/Documentation/wiki)
+Also checkout the [Gametoast Documentation Wiki](https://github.com/Gametoast/Documentation/wiki) (It may be more up-to-date)
 
