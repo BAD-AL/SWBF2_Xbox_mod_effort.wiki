@@ -32,7 +32,7 @@ I typically use:
 ```
 Z:\BF2_ModTools\data_ABC\_BUILD> munge.bat /PLATFORM XBOX 
 ```
-And for when I just have a change to a SIDE:
+And for when I want to munge all sides:
 ```
 Z:\BF2_ModTools\data_ABC\_BUILD> munge.bat /PLATFORM XBOX /SIDE
 ```
