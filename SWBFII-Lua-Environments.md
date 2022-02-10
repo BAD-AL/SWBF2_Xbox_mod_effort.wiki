@@ -33,9 +33,9 @@ ReadDataFile("common.lvl")
 ReadDataFile(mission_file)
 ScriptCB_DoFile(mission_script)
 ScriptCB_DoFile("game_interface")
-Execute("ScriptPreInit")
-Execute("ScriptInit")
-Execute("ScriptPostLoad")
+ScriptPreInit()
+ScriptInit()
+ScriptPostLoad()
 ```
 
 ### ReadDataFile
