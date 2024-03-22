@@ -21,3 +21,4 @@
   * [Useful Debugging Functions](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Useful-debugging-functions)
   * [BF1 Notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/BF1-notes)
   * [UnleashX Menu Notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/UnleashX-Menu-Notes)
+  * [Video Conversion Notes](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Video-Conversion-notes)
