@@ -4,7 +4,7 @@
 * Adding eras on PSP, need to use lower case; upper case letters crash on loading
 * It appears that the game uses the altrac3plus sound format (Sony/MiniDisc audio format). 
   * soundflmunge does not appear to support this format.
-  * The PSP Sounds look to have been constructed following exactly the same structure as the PS2 Sounds (the PS2 build contains more sound files than Xbox and PC).
+  * The PSP Sounds look to have been constructed following exactly the same [structure as the PS2 Sounds](https://github.com/BAD-AL/SWBF2_Xbox_mod_effort/wiki/Sound-File-Analysis) (the PS2 build contains more sound files than Xbox and PC).
   * There is a tool floating around the internet called 'at3tool' that can convert 16-bit PCM .wav files to altrac3 (.at3) format
        * ```at3tool.exe -e file_name.wav file_name.at3```
   * The .at3 files are playable in the VLC media Player.
