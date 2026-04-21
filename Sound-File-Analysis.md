@@ -2,10 +2,10 @@
 
 # Battlefront Sound .lvl File Format
 
-Technical reference for the sound bank and stream file format used in
+Technical reference for the sound file format used in
 *Star Wars Battlefront* (2004) and *Star Wars Battlefront II* (2005),
-reverse-engineered from `SoundFLMunge.exe`, the VB ripper source,
-and binary analysis of Xbox `hot.lvl`.
+Referenced `SoundFLMunge.exe`, the [VB ripper source](https://github.com/phantom567459/SoundFMVextractor),
+and binary analysis of sould .lvl files (ie `sound\hot.lvl`).
 
 ---
 
@@ -75,35 +75,36 @@ next_child_offset = align4(current_child_offset + 8 + current_child.size)
 ### 2.2 Root Structure of a Sound `.lvl` File
 
 ```
-ucfb  (root)
-  └── 0x5bb97f21  (wrapper; purpose not fully determined)
-      └── emo_    (sound module; one per .lvl sound file)
-          ├── 0x0fb40705  (bank metadata, bank 1)
-          ├── 0xd872e2a5  (bank audio data, bank 1)
-          ├── 0x0fb40705  (bank metadata, bank 2)  ← if multi-bank
-          └── 0xd872e2a5  (bank audio data, bank 2)
+ucfb           (root)
+  └── 0x5bb97f21   (wrapper; purpose not fully determined)
+      └── "stream" (sound module; one per .lvl sound file)
+          ├── "info"  (bank metadata, bank 1)
+          ├── "data"  (bank audio data, bank 1)
+          ├── "info"  (bank metadata, bank 2)  ← if multi-bank
+          └── "data"  (bank audio data, bank 2)
 ```
 
-Chunk IDs in the tree are stored as **little-endian uint32**, so `emo_`
-(ASCII `65 6d 6f 5f`) is the integer `0x5f6f6d65`.
+Chunk IDs are stored as **little-endian uint32** FNV-1a hashes of their field
+names — the same scheme used for all tagged fields throughout the format.
 
-| Chunk ID | ASCII | Role |
-|----------|-------|------|
-| `0x62666375` | `ucfb` | Root container |
-| `0x5f6f6d65` | `emo_` | Sound module container |
-| `0x0fb40705` | — | Bank metadata chunk |
-| `0xd872e2a5` | — | Bank audio data chunk |
-| `0x809608b6` | — | Block-alignment padding chunk |
+| Chunk ID | Field name | Role |
+|----------|-----------|------|
+| `0x62666375` | `ucfb` (ASCII) | Root container |
+| `0x5f6f6d65` | `"stream"` | Sound module container |
+| `0x0fb40705` | `"info"` | Bank metadata chunk |
+| `0xd872e2a5` | `"data"` | Bank audio data chunk |
+| `0x809608b6` | `"padding"` | Block-alignment padding chunk |
 
-The `emo_` identifier is the FNV-1a hash of the empty string `""` XOR'd with
-a constant, or it may simply be the literal ASCII bytes of an internal module
-name. Its presence immediately identifies this file as a sound bank.
+> **Note on `0x5f6f6d65`:** The bytes `65 6d 6f 5f` happen to spell `emo_` as
+> ASCII, which led early tools (including the VB ripper) to treat it as a
+> literal ASCII tag. It is in fact `fnvHash("stream")` stored little-endian —
+> the same hashing scheme as every other identifier in the format.
 
 ---
 
-## 3. Bank Metadata Chunk (ID `0x0fb40705`)
+## 3. Bank Metadata Chunk (`"info"`, ID `0x0fb40705`)
 
-The metadata chunk precedes its paired audio data chunk within `emo_`.
+The metadata chunk (`"info"`) precedes its paired audio data chunk within the `"stream"` chunk (`0x5f6f6d65`).
 Its body is a flat sequence of **tagged field pairs** — each field is 8 bytes:
 
 ```
@@ -117,24 +118,24 @@ name lookup), and `value` is the field data.
 
 The metadata chunk opens with a bank-level header (40 bytes = 5 pairs):
 
-| Offset | Tag (LE) | Meaning | Example (hot.lvl bank 1) |
-|--------|----------|---------|--------------------------|
-| +0 | `0x8d39bde6` | (dynamic — possibly file offset or sequence number) | varies |
-| +8 | `0xb99d8552` | (unknown — value consistently 4; possibly bank format version) | `4` |
-| +16 | `0x7816084b` | **Channel count** (1=mono, 2=stereo) | `2` |
-| +24 | `0x182fd58d` | (unknown — value consistently 4) | `4` |
-| +32 | `0x40fbdebd` | **Sample/segment count** in this bank | `3` |
+| Offset | Tag (LE) | Field name | Meaning | Example (hot.lvl bank 1) |
+|--------|----------|-----------|---------|--------------------------|
+| +0 | `0x8d39bde6` | `"name"` | (dynamic — possibly file offset or sequence number) | varies |
+| +8 | `0xb99d8552` | `"format"` | Bank format identifier — value consistently `4` | `4` |
+| +16 | `0x7816084b` | `"NumChannels"` | **Channel count** (1=mono, 2=stereo) | `2` |
+| +24 | `0x182fd58d` | (unknown) | Value consistently `4`; purpose unknown | `4` |
+| +32 | `0x40fbdebd` | `"NumSegments"` | **Sample/segment count** in this bank | `3` |
 
 ### 3.2 Bank Data Descriptor Fields
 
 Immediately after the bank header (starting at byte 40 of the chunk body):
 
-| Offset | Tag (LE) | Meaning | Example |
-|--------|----------|---------|---------|
-| +40 | `0x23a0d95c` | **Total audio data size** (bytes in paired data chunk) | `0x02AE4000` |
-| +48 | `0x7aaf1a1c` | **Substream count** (1 = normal; 2 = 4-ch ambient interleaved as 2×stereo) | `2` |
-| +56 | `0x740fdb0c` | **Substream interleave size** (bytes per interleave block, e.g. 32768) | `0x9000` |
-| +64 | `0xb969be96` | (unknown trailing header field) | varies |
+| Offset | Tag (LE) | Field name | Meaning | Example |
+|--------|----------|-----------|---------|---------|
+| +40 | `0x23a0d95c` | `"size"` | **Total audio data size** (bytes in paired data chunk) | `0x02AE4000` |
+| +48 | `0x7aaf1a1c` | `"NumSubStreams"` | **Substream count** (1 = normal; 2 = 4-ch ambient interleaved as 2×stereo) | `2` |
+| +56 | `0x740fdb0c` | `"SubStreamInterleave"` | **Substream interleave size** (bytes per interleave block, e.g. 32768) | `0x9000` |
+| +64 | `0xb969be96` | (unknown) | Trailing header field, purpose unknown | varies |
 
 > **Ambient sound encoding note:** When substream count is 2, the audio data
 > chunk contains two interleaved stereo streams representing front and back
@@ -147,30 +148,63 @@ After the bank header (72 bytes), the metadata chunk contains one 48-byte
 record per sound, packed sequentially (6 tag+value pairs each):
 
 ```
-Offset within record   Tag (LE)     Meaning
-  0   +0               0x37386ae0   Name hash  (FNV-1a of sound filename, see §5)
-  8   +8               0x2fb31c01   Sample rate (exact Hz, e.g. 44100, 22050)
- 16   +16              0x23a0d95c   Audio data size (bytes of raw audio for this entry)
- 24   +24              0x1d48feff   (unknown; stream format flags?)
- 32   +32              0x809608b6   Post-data padding (bytes from end of raw audio to next substream-interleave boundary; 0 for sample banks)
- 40   +40              0x2e789fb4   Skip flag / reference flag
+Offset   Tag (LE)     Field name            Meaning
+  +0     0x37386ae0   "id"                  Name hash (FNV-1a of sound filename, see §5)
+  +8     0x2fb31c01   "Frequency"           Sample rate (exact Hz, e.g. 44100, 22050)
+ +16     0x23a0d95c   "size"                Audio data size (bytes of raw audio for this entry)
+ +24     0x1d48feff   (unknown)             Unknown; possibly stream format flags
+ +32     0x809608b6   "padding"             Post-data padding (bytes from end of raw audio to next
+                                            substream-interleave boundary; 0 for sample banks)
+ +40     see §3.4     "alias" or normal     Skip / alias field (platform-dependent, see §3.4)
 ```
 
-The **skip flag** value `0x7D268157` means the actual audio data is stored in
-a separate file (e.g. `common.bnk` on PC). Entries with this value should be
-skipped during extraction from this file.
+### 3.4 Skip / Alias Field (offset +40, 8 bytes)
 
-> **VB ripper note:** SoundRipperVB identifies entries by scanning for the
-> byte sequence `5C D9 A0 23` (the little-endian bytes of tag `0x23a0d95c`).
-> It reads: name hash at `i−12`, sample rate at `i−4`, data size at `i+4`,
-> and skip flags at `i+0x14` / `i+0x18`. This works because the 16 bytes
-> before the data-size tag are always the name-hash and sample-rate pairs.
+The last field pair in each entry encodes whether the entry's audio lives in
+this file, and — on console platforms — which entry it aliases.
+
+**PC:**
+
+| Offset | Bytes | Value | Meaning |
+|--------|-------|-------|---------|
+| +40 | 4 | `0x2e789fb4` | Tag (always present on PC) |
+| +44 | 4 | non-zero | Normal entry — audio is here |
+| +44 | 4 | `0x00000000` | **Skip** — audio is in `common.bnk` |
+
+On PC, every world `.lvl` file contains only streams; all short one-shot
+samples live in `common.bnk`. The skip flag simply means "look in the shared
+bank". No alias target is stored — the same name resolves in `common.bnk`.
+
+**Xbox / PS2 (consoles):**
+
+| Offset | Bytes | Value | Meaning |
+|--------|-------|-------|---------|
+| +40 | 4 | `0x2e789fb4` | Normal entry — audio is here, no alias |
+| +40 | 4 | `0x7D268157` | **Alias tag** — `fnvHash("alias") == 0x7D268157` |
+| +44 | 4 | FNV-1a hash | Alias target — name hash of the entry whose audio to use |
+
+On consoles, when the tag at offset +40 is `0x7D268157` (= `fnvHash("alias")`),
+this entry is an alias. The value field (offset +44) holds the FNV-1a name hash
+of the target entry whose audio should be played. The whole metadata format is
+self-describing in this way — every tag is the FNV-1a hash of a human-readable
+field name, and `"alias"` is no exception.
+The aliased entry is always in the same bank and will have `skip = false`.
+
+This is the compiled form of the `.sfx` / `.stm` directive:
+```
+sound.wav   sound_name   -alias ps2 other_sound_name
+```
+
+Aliases are used heavily on PS2, PSP and Xbox to conserve memory, several sound
+names (e.g. five variations of a footstep) are mapped to a single stored audio
+buffer. No `-alias pc` directives were observed in the BF2 source tree; PC
+always uses the `common.bnk` mechanism for the base game.
 
 ---
 
-## 4. Bank Audio Data Chunk (ID `0xd872e2a5`)
+## 4. Bank Audio Data Chunk (`"data"`, ID `0xd872e2a5`)
 
-The audio data chunk immediately follows the metadata chunk within `emo_`.
+The audio data chunk (`"data"`) immediately follows the metadata chunk within the `"stream"` chunk (`0x5f6f6d65`).
 Its body contains the raw encoded audio for all sounds in the bank,
 stored sequentially with **block alignment**.
 
@@ -194,8 +228,7 @@ entry_offset[0] = data_chunk.body_offset
 entry_offset[n] = entry_offset[n-1] + raw_size[n-1] + block_padding[n-1]
 ```
 
-The `block_padding` value (tag `0x809608b6`, field at `i+0x14` relative to
-the SearchStart tag) is the exact number of bytes between the end of raw audio
+The `"padding"` value (tag `0x809608b6`, per-entry record offset +32) is the exact number of bytes between the end of raw audio
 and the next substream-interleave boundary. For hot.lvl Xbox bank 1 with
 substream interleave = 36864 (0x9000):
 
@@ -208,13 +241,6 @@ substream interleave = 36864 (0x9000):
 The 2048-aligned WAV output sizes (18,931,712 / 9,426,944 / 16,553,984) are
 **only** used as the byte count to read and write into the output WAV file.
 They do NOT determine where the next entry starts.
-
-> **VB ripper bug:** SoundRipperVB uses the 2048-aligned size as the stride,
-> placing hot_amb_icecave at 0x120E800 and hot_amb_hangar at 0x1B0C000. Both
-> land in the middle of an interleave block where ADPCM step indices are
-> invalid (e.g. L=202, R=131), making those files silent or undecodable.
-> The correct offsets (verified by ADPCM block header inspection) are
-> 0x1212800 and 0x1B12800 respectively.
 
 ### 4.2 Audio Data Layout (multi-bank example, hot.lvl Xbox)
 
@@ -255,15 +281,14 @@ int hashString(String input) {
 }
 ```
 
-The dictionary (`source_code/SoundRipperVB/dictionary.txt`) contains
-thousands of known sound names. When a hash cannot be resolved, fall back
-to the hex string (e.g. `0x7a849cde`).
+A dictionary of 33,000+ known sound names ships with the ripper tools.
+When a hash cannot be resolved, fall back to the hex string (e.g. `0x7a849cde`).
 
 ---
 
 ## 6. Ambient (4-Channel) Sound Files
 
-Ambient sound files (names containing `_amb_`) encode **four audio channels**
+Ambient sound files (names containing `_amb_`) often encode **four audio channels**
 as two interleaved stereo streams:
 
 - **Substream 0**: front-left / front-right channels
@@ -282,13 +307,12 @@ In the data chunk the streams are interleaved in blocks of `substream_interleave
 ...
 ```
 
-where N = substream interleave size from the metadata (tag `0x740fdb0c`).
+where N = substream interleave size from the metadata (tag `"SubStreamInterleave"`, `0x740fdb0c`).
 
-The zig deinterlacer (`source_code/audio-deinterlacer/`) uses
-`interlace_sample_count = 33280` as the interleave block size in samples.
+The zig deinterlacer uses `interlace_sample_count = 33280` as the interleave block size in samples.
 
-To extract correctly: read the full audio blob, then split into two stereo
-files by deinterleaving at the block boundary.
+To extract correctly: read the full audio blob, then split into two stereo files by deinterleaving 
+at the block boundary.
 
 ---
 
@@ -365,16 +389,10 @@ Xbox ADPCM encoding (WAV format `0x0069`, `adpcm_ima_wav`) as the Xbox
 version — identical encoding, identical file sizes for the same sound.
 Only PC *sample* banks (`.bnk`, e.g. `common.bnk`) use raw PCM16.
 
-> **Discovery:** This was verified by probing header bytes and running ffmpeg:
-> Xbox ADPCM headers on PC stream data produce correct ~7-minute decodes
-> (exit 0, 352 kb/s); PCM16 headers produce a spurious 107-second decode at
-> 1411 kb/s; all IMA ADPCM block sizes (512, 1024, 2048) fail with
-> "Invalid data found".
-
 **PC file layout:** PC `.lvl` files contain *only* stream banks. All short
 one-shot sounds are stored in a shared `common.bnk` file (1567+ entries on
 BF2). The per-level `.lvl` files only hold the level-specific ambient streams.
-The skip flag `0x7D268157` is used in PC files that reference `common.bnk`.
+Entries that reference `common.bnk` have the `"alias"` tag (`0x7D268157`) with a zero value (see §3.4).
 
 **PSP audio encoding:** PSP uses two distinct formats depending on bank type:
 
@@ -424,7 +442,7 @@ is **not always present** in BF1 bank headers. In BF2, this field is present
 in every stream bank. In BF1, only some banks include it.
 
 **Observable symptom:** Reading offset `bankI + 20` (the value position of the
-substream interleave tag, relative to the first SearchStart) returns `0x4`
+`"SubStreamInterleave"` tag, relative to the first `"size"` tag) returns `0x4`
 instead of the expected `0x9000` (Xbox) or `0x4000` (PS2). The value `0x4` is
 not a real interleave size — it is the byte count of the preceding field's
 value (i.e., the parser is reading the wrong field).
@@ -458,9 +476,51 @@ standardised on always writing this field, explaining why some BF1 files
 were likely built with a newer toolchain version.
 
 **Parser note:** The current parser reads `bankI + 20` unconditionally. A
-defensive implementation would verify the tag ID at `bankI + 16` equals
-`0x740fdb0c` before trusting the value at `bankI + 20`, and default to `0`
-(or the platform default) if the tag is absent.
+defensive implementation would verify the tag at `bankI + 16` equals
+`"SubStreamInterleave"` (`0x740fdb0c`) before trusting the value at `bankI + 20`,
+and default to `0` (or the platform default) if the tag is absent.
+
+---
+
+## 10. Sound Record — Binary Layout
+
+A **sound record** is the 48-byte entry written by SoundFLMunge into the `"info"` chunk for each sound. It is 6 consecutive tag+value pairs (8 bytes each). All values are uint32 little-endian.
+
+```
+Byte offset   Size  Tag (LE)     Field name    Meaning
+  +0           4    0x37386ae0   "id"          FNV-1a name hash of the sound (see §5)
+  +4           4    —            (value)       Name hash value
+  +8           4    0x2fb31c01   "Frequency"   Sample rate tag
+  +12          4    —            (value)       Sample rate in Hz (e.g. 44100, 22050, 11025)
+  +16          4    0x23a0d95c   "size"        Audio data size tag
+  +20          4    —            (value)       Byte count of raw audio for this entry
+  +24          4    0x1d48feff   (unknown)     Unknown tag — possibly stream format flags
+  +28          4    —            (value)       Unknown value
+  +32          4    0x809608b6   "padding"     Post-audio padding tag
+  +36          4    —            (value)       Bytes from end of audio to next SubStreamInterleave
+                                               boundary; 0 for sample banks
+  +40          4    see §3.4     "alias"/other Final field tag — platform-dependent (see §3.4)
+  +44          4    —            (value)       Alias target hash (console) or skip indicator (PC)
+```
+
+**Sample rate notes:** SoundFLMunge writes the exact target Hz specified by `-resample` in the `.sfx` file. PSP values are often aggressively downsampled (as low as 3016 Hz) to fit memory constraints.
+
+**Alias / skip field (offset +40–+47):** See §3.4 for full platform-specific detail. Summary:
+
+| Platform | Tag at +40 | Value at +44 | Meaning |
+|----------|-----------|-------------|---------|
+| Any | `0x2e789fb4` | non-zero | Normal entry — audio present in this file |
+| PC | `0x2e789fb4` | `0x00000000` | Skip — audio is in `common.bnk` under same name |
+| Console | `0x7D268157` (`"alias"`) | FNV-1a hash | Alias — use the audio of the named entry instead |
+
+### 10.1 Tags not yet fully decoded
+
+| Byte offset in record | Tag (LE) | Notes |
+|-----------------------|---------|-------|
+| +24 | `0x1d48feff` | Unknown. Consistently present; value not yet analysed across platforms. Possibly stream format flags or encoding variant |
+| — | `0x182fd58d` | Bank header offset +24. Value consistently `4`; purpose unknown |
+| — | `0xb969be96` | Bank data descriptor offset +64 (trailing field). Purpose unknown |
+| — | `0x2e789fb4` | Normal-entry tag at record offset +40. Field name not yet cracked |
 
 ---
 
@@ -509,19 +569,25 @@ soundflmunge.exe
 
 ## 13. Key Magic Values Reference
 
-| Value (LE) | Bytes | Role |
-|------------|-------|------|
-| `0x62666375` | `ucfb` | Root UCF chunk |
-| `0x5f6f6d65` | `emo_` | Sound module chunk |
-| `0x0fb40705` | — | Bank metadata chunk |
-| `0xd872e2a5` | `\xa5\xe2\x72\xd8` | Bank audio data chunk |
-| `0x809608b6` | — | Block-alignment padding chunk |
-| `0x23a0d95c` | `\x5c\xd9\xa0\x23` | Tag: audio data size (VB "SearchStart") |
-| `0x40fbdebd` | — | Tag: sample count in bank |
-| `0x7816084b` | — | Tag: channel count |
-| `0x37386ae0` | — | Tag: name hash |
-| `0x2fb31c01` | — | Tag: sample rate |
-| `0x7aaf1a1c` | — | Tag: substream count |
-| `0x740fdb0c` | — | Tag: substream interleave size |
-| `0x7D268157` | — | Skip-flag value: audio in external file |
-| `0x5bb97f21` | — | Wrapper chunk inside ucfb (purpose TBD) |
+All chunk IDs and field tags are FNV-1a hashes of their field names (same
+algorithm used for sound name lookup, see §5). `ucfb` is the one exception —
+it is a literal ASCII identifier.
+
+| Value (LE) | Field name | Role |
+|------------|-----------|------|
+| `0x62666375` | `ucfb` (ASCII) | Root UCF chunk |
+| `0x5f6f6d65` | `"stream"` | Sound module chunk (bytes spell `emo_` in ASCII — coincidence) |
+| `0x0fb40705` | `"info"` | Bank metadata chunk |
+| `0xd872e2a5` | `"data"` | Bank audio data chunk |
+| `0x809608b6` | `"padding"` | Block-alignment padding chunk; also tag for per-entry post-audio padding |
+| `0x8d39bde6` | `"name"` | Bank header: name/identifier field |
+| `0xb99d8552` | `"format"` | Bank header: format version (value always `4`) |
+| `0x7816084b` | `"NumChannels"` | Bank header: channel count |
+| `0x40fbdebd` | `"NumSegments"` | Bank header: sample/segment count |
+| `0x23a0d95c` | `"size"` | Bank data descriptor + per-entry: audio data size (VB called this "SearchStart") |
+| `0x7aaf1a1c` | `"NumSubStreams"` | Bank data descriptor: substream count |
+| `0x740fdb0c` | `"SubStreamInterleave"` | Bank data descriptor: substream interleave size |
+| `0x37386ae0` | `"id"` | Per-entry: sound name hash |
+| `0x2fb31c01` | `"Frequency"` | Per-entry: sample rate |
+| `0x7D268157` | `"alias"` | Per-entry: alias tag — value field holds target name hash (console only) |
+| `0x5bb97f21` | (unknown) | Wrapper chunk inside `ucfb` (purpose TBD) |
