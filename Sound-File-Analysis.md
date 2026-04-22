@@ -44,6 +44,33 @@ packer. Its help text and disassembly reveal the complete internal format.
 
 Both are wrapped in UCF binary chunks and stored inside `.lvl` files.
 
+
+### 1.3 Bank Format and Encoding Reference
+
+The `format` tag (`0xb99d8552`) in the bank "info" chunk identifies the encoding. On Xbox, this is the primary way to distinguish between ADPCM and high-fidelity PCM samples.
+
+| Platform | Bank Type | Format ID | Audio Encoding | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Xbox** | Stream | 4 or 5 | Xbox ADPCM | Used for music and background ambience. |
+| **Xbox** | Sample | 4 | Xbox ADPCM | Standard one-shot effects  |
+| **Xbox** | Sample | 2 | PCM16 | High-fidelity one-shots. |
+| **PC** | Stream | 4 | Xbox ADPCM | Identical encoding to Xbox streams. |
+| **PC** | Sample | 4 | PCM16 | Used in `common.bnk`; PC never uses ADPCM for samples. |
+| **PS2** | Stream | 6 | VAG ADPCM | Interleaved stereo blocks. |
+| **PS2** | Sample | 6 | VAG ADPCM | Raw VAG blocks, identical to PSP samples. |
+| **PSP** | Stream | 6 | ATRAC3plus | Wrapped in complete RIFF/WAV files. |
+| **PSP** | Sample | 6 | VAG ADPCM | Always mono; often lower sample rates. |
+
+#### Industry Standard Mapping
+
+| Tool Name | Industry Standard Term | WAV Code | FFmpeg Codec |
+| :--- | :--- | :--- | :--- |
+| **PCM16** | **LPCM** (Linear Pulse Code Modulation) | `0x0001` | `pcm_s16le` |
+| **Xbox ADPCM** | **IMA ADPCM (Xbox Variant)** | `0x0069` | `adpcm_ima_wav` |
+| **IMA ADPCM** | **DVI ADPCM** or **Intel ADPCM** | `0x0011` | `adpcm_ima_wav` |
+| **VAG ADPCM** | **Sony ADPCM** or **PSX ADPCM** | n/a (Raw) | `adpcm_psx` |
+| **ATRAC3plus** | **ATRAC3+** (Adaptive Transform Acoustic Coding) | `0xFFFE` | `atrac3p` |
+
 ---
 
 ## 2. UCF Binary Container Format
